@@ -1,7 +1,7 @@
 "use client";
 
 import { useState } from "react";
-import { promoPaywallData } from "@/data/promo";
+import type { PromoPaywallData } from "@/data/types";
 import { Button } from "@/components/ui/Button";
 import { TabSwitcher } from "@/components/ui/TabSwitcher";
 import { CountdownTimer } from "@/components/ui/CountdownTimer";
@@ -23,8 +23,7 @@ function RocketIcon() {
 	);
 }
 
-export function PromoPaywall() {
-	const data = promoPaywallData;
+export function PromoPaywall({ data }: { data: PromoPaywallData }) {
 	const [activeTab, setActiveTab] = useState(data.defaultTab);
 	const content = data.tabContent[activeTab];
 

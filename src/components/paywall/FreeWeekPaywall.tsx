@@ -1,9 +1,7 @@
-import { freeWeekPaywallData } from "@/data/free-week";
+import type { FreeWeekPaywallData } from "@/data/types";
 import { Button } from "@/components/ui/Button";
 
-export function FreeWeekPaywall() {
-	const data = freeWeekPaywallData;
-
+export function FreeWeekPaywall({ data }: { data: FreeWeekPaywallData }) {
 	return (
 		<div className="w-full max-w-3xl mx-auto overflow-hidden rounded-2xl">
 			{/* Banner Section */}

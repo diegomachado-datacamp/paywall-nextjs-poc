@@ -1,7 +1,13 @@
 import { RegularPaywall } from "@/components/paywall/RegularPaywall";
+import { getRegularData } from "@/lib/paywall-service";
 
-export const dynamic = "force-static";
+export default async function RegularPaywallPage({
+	searchParams,
+}: {
+	searchParams: Promise<{ [key: string]: string | undefined }>;
+}) {
+	const params = await searchParams;
+	const data = await getRegularData(params);
 
-export default function RegularPaywallPage() {
-	return <RegularPaywall />;
+	return <RegularPaywall data={data} />;
 }

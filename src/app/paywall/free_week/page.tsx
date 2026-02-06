@@ -1,7 +1,13 @@
 import { FreeWeekPaywall } from "@/components/paywall/FreeWeekPaywall";
+import { getFreeWeekData } from "@/lib/paywall-service";
 
-export const dynamic = "force-static";
+export default async function FreeWeekPaywallPage({
+	searchParams,
+}: {
+	searchParams: Promise<{ [key: string]: string | undefined }>;
+}) {
+	const params = await searchParams;
+	const data = await getFreeWeekData(params);
 
-export default function FreeWeekPaywallPage() {
-	return <FreeWeekPaywall />;
+	return <FreeWeekPaywall data={data} />;
 }

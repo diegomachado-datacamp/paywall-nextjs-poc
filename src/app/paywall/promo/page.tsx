@@ -1,7 +1,13 @@
 import { PromoPaywall } from "@/components/paywall/PromoPaywall";
+import { getPromoData } from "@/lib/paywall-service";
 
-export const dynamic = "force-static";
+export default async function PromoPaywallPage({
+	searchParams,
+}: {
+	searchParams: Promise<{ [key: string]: string | undefined }>;
+}) {
+	const params = await searchParams;
+	const data = await getPromoData(params);
 
-export default function PromoPaywallPage() {
-	return <PromoPaywall />;
+	return <PromoPaywall data={data} />;
 }

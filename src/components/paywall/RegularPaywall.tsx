@@ -1,4 +1,4 @@
-import { regularPaywallData } from "@/data/regular";
+import type { RegularPaywallData } from "@/data/types";
 import { Button } from "@/components/ui/Button";
 
 function DeviceMockup() {
@@ -34,7 +34,7 @@ function DeviceMockup() {
 
 			{/* Phone */}
 			<div className="absolute -left-4 bottom-0 w-20 bg-gray-800 rounded-lg p-1 shadow-xl">
-				<div className="bg-gray-100 rounded-sm aspect-[9/16] flex items-center justify-center">
+				<div className="bg-gray-100 rounded-sm aspect-9/16 flex items-center justify-center">
 					<div className="text-center p-1">
 						<div className="w-2 h-2 rounded-full bg-brand-green mx-auto mb-1" />
 						<div className="space-y-1">
@@ -48,9 +48,7 @@ function DeviceMockup() {
 	);
 }
 
-export function RegularPaywall() {
-	const data = regularPaywallData;
-
+export function RegularPaywall({ data }: { data: RegularPaywallData }) {
 	return (
 		<div className="w-full max-w-3xl mx-auto bg-white flex flex-col">
 			{/* Main Content */}
